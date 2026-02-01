@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Finder 🍵</title>
+    <link rel="stylesheet" href="/styles.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script>
+         // Web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBPhVxr6eQr6Kt4NjcsqyUkV-MB9TJ6210",
+            authDomain: "cafefinder-91624.firebaseapp.com",
+            projectId: "cafefinder-91624",
+            storageBucket: "cafefinder-91624.firebasestorage.app",
+            messagingSenderId: "170788486462",
+            appId: "1:170788486462:web:94ee838e9d66d1295f006f"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig)
+
+        // Initialize services
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+</head>
+<body>
+    <div class = "container"> 
+        <header>
+            <h1>Cafe Finder 🍵</h1>
+            <p> Discover the best coffee spots aroud you</p>
+        </header>
+
+        <div id="auth-section">
+            <div id="login-form" class="auth-form">
+                <h2> Welcome Back!</h2>
+                <div class="form-group">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="login-password" placeholder="Password" required>
+                </div>
+                <button onclick="login()" class="btn btn-primary">Login</button>
+                <button onclick="showSignup()" class="btn btn-secondary">Need an account? Sign Up</button>
+            </div>
+            <div id="signup-form" class="auth-form" style="display: none;">
+                <h2>Join Cafe Finder 🍵</h2>
+                <div class="form-group">
+                    <input type="text" id="signup-name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="signup-email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="signup-password" placeholder="Password (min. 6 characters)" required>
+                </div>
+                <button onclick="signup()" class="btn btn-primary">Create Account</button>
+                <button onclick="showLogin()" class="btn btn-secondary">Already have a Acoount? Login</button>
+            </div>
+            <div id="user-info" style="display: none;">
+                <h2>Welcome, <span id="user-name">User</span>! 🙋🏻‍♀️</h2>
+                <p>You're now ready to explore Cafes</p>
+            </div>
+            <div id="auth-message" class="message"></div>
+        </div>
+
+        <main id="main-content">
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="search-input" class="search-bar" placeholder="🔍 Search cafes by Name or Location...">
+            </div>
+    
+            <div id="cafe-list" class="cafe-list">
+                <p class="loading">Loading Cafes...</p>
+            </div>
+            
+            <!-- Add form- shows only if loggedin -->
+            <div id="add-cafe-section" style="display: none;">
+                <h2>Add a New Cafe</h2>
+                <div class="add-cafe-form">
+                    <div class="form-group">
+                        <input type="text" id="cafe-name" placeholder="Cafe Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="cafe-location" placeholder="Address/Location" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="cafe-rating" placeholder="Rating (1-5)" min="1" max="5" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="cafe-image" placeholder="Image URL (optional)">
+                    </div>
+                    <button onclick="addCafe()" class="btn btn-primary">Add Cafe</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div>
+                <button onclick="logout()" class="btn btn-logout">Logout</button>
+            </div>
+            <p>Made with ❤️</p>
+        </footer>
+    </div>
+    <script src="/app.js"></script>
+</body>
+</html>

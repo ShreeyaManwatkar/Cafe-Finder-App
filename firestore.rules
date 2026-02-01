@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /cafes/{cafeId} {
+      // Anyone can read cafes
+      allow read: if true;
+      
+      // Only authenticated users can write
+      allow create: if request.auth != null;
+      
+      // Users can only delete their own cafes
+      allow delete: if request.auth != null && 
+        resource.data.addedBy == request.auth.uid;
+    }
+  }
+}
